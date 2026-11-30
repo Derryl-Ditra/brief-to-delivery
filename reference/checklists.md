@@ -34,6 +34,17 @@ Run on the final saved artifact, in this order. Record what was inspected.
 11. Functional proof: when a clickable journey is required, record the actual primary journey, success/applicable error response, keyboard and narrow-screen results. Static controls are not proof. Check every requested file, including a brand note if the brief asks for one.
 12. Report: state exactly what was inspected and what was not.
 
+## Build and deploy failures
+
+When a build or deploy fails during the workflow:
+
+1. Read the failing run's own output before any re-run and record the failing step in the QC record.
+2. Classify the failure: pipeline-caused (runner, cache, credentials, flaky service) or candidate-caused (the deliverable). Fix the class you actually have.
+3. A rerun that passes without a diagnosed cause stays unverified; say so.
+4. A proposed fix goes through the same review as the candidate itself.
+
+Tooling note (November 2026): agents that automate this loop exist, for example OpenSRE, a self-hosted CLI that reads a failed CI run and proposes a fix, currently in public alpha. Treat any such tool's output as a proposed candidate, not a verified fix, and expect real setup work. This package does not bundle or require one.
+
 ## Scope boundary example
 
 Source: four drafts in two weeks, one revision per draft. Supported: four drafts, two-week delivery, one revision each. Unsupported: feedback must be consolidated; work proceeds one draft at a time; the window begins at kickoff; these conditions are approved. Put any needed new term in a separate proposal for approval, not the client-facing draft.
@@ -65,6 +76,15 @@ Delivered version inspection, if authorized and released:
 ```
 
 N/A needs a scope reason. Missing a required check the builder can run keeps status DRAFT. Self review is not independent critique: without an independent reviewer the highest status is SELF-CHECKED. An edit reopens affected checks. RELEASED records delivery, not a blanket quality certificate.
+
+## Cost hygiene for long runs
+
+Source: a published field report of one non-developer's week in a multi-thread agent project (claude-code issue 112846, November 2026). 69 threads used about 2.0 billion tokens in 7 days; about 96 percent of that was history re-read on every step and checking cost more than writing. The analysis was co-written with the model and several figures are marked as estimates in the issue itself: one user's week, not a benchmark. Rules this workflow keeps from it:
+
+1. One task, one owner, source to done. Roles handing drafts to each other was the expensive pattern; a single thread holding the whole picture finished more per token.
+2. Keep state in files, not in the thread. The checkpoint, decisions file and QC record already do this; a thread that carries its own history pays for that history again on every step.
+3. A fresh thread moves cost, it does not remove it. When work must continue in a new thread, resume from the checkpoint and decisions file instead of replaying history.
+4. State the budget up front. Where the host exposes token or session usage, record it next to elapsed time in the trial scope contract, so the agent can economize before the limit instead of after.
 
 ## Lessons-file template
 
