@@ -82,6 +82,7 @@ For screens (landing pages, page families, dashboards, maps, small tools), apply
 2. Run the pre-delivery QC checklist in reference/checklists.md in full and in order. Technical QA is not editorial readiness; they are separate passes.
 3. Each change request gets a fresh review of the artifact as it is now, not a rubber stamp of the last pass. Narrow changes stay narrow: only the authorized change, with its blast radius re-verified. No incidental improvements mid-review.
 4. Report exactly what was inspected and what was not. A readiness claim covers only the checks that actually ran; anything unrunnable is NOT RUN with the reason.
+5. When a build or deploy fails, read the failing run's own output and trace the cause before any re-run. Fix the cause, not the rerun, and say whether the failure was in the pipeline or in the deliverable. A rerun that passes without a diagnosed cause is not a verified state; report it as unverified.
 
 ## Phase 7: Deliver, clean up, capture lessons
 
@@ -102,6 +103,7 @@ For screens (landing pages, page families, dashboards, maps, small tools), apply
 - Citing a process or checklist without actually running it end to end.
 - A mobile layout that is a desktop port with no phone-native logic.
 - Reporting speed or compatibility without measuring it.
+- Re-running a failed build or deploy until it passes without reading the failure.
 - Icons, labels or buttons whose meaning does not match what they do.
 - Padding replies with capability inventories, status speeches and process narration.
 - Decision menus rendered for a one-shot brief with no decision-maker.
